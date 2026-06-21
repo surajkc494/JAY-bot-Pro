@@ -1,0 +1,12 @@
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg, #f5f5f5);
+  color: var(--text, #181c24);
+}
+
+.chat-box {
+  height: 500px;
+  overflow-y: auto;
+  background: white;
+}
