@@ -33,12 +33,13 @@ export default function Sidebar({
             type="button"
             className="btn btn-primary btn-new-chat w-100 mb-3"
             onClick={onNewChat}
+            aria-label="New chat"
           >
             <AiOutlinePlus className="me-2" /> New Chat
           </button>
 
           <div className="input-group search-box mb-4">
-            <span className="input-group-text bg-transparent border-0">
+            <span className="input-group-text bg-light border-0">
               <FiSearch />
             </span>
             <input
@@ -47,6 +48,7 @@ export default function Sidebar({
               placeholder="Search chats"
               value={searchTerm}
               onChange={(event) => onSearch(event.target.value)}
+              aria-label="Search conversations"
             />
           </div>
         </div>
@@ -62,6 +64,8 @@ export default function Sidebar({
                   key={chat.id}
                   className={`chat-item ${chat.id === activeChatId ? "active" : ""}`}
                   onClick={() => onSelectChat(chat.id)}
+                  role="button"
+                  tabIndex={0}
                 >
                   <div>
                     <div className="chat-title">{chat.title}</div>
@@ -93,7 +97,7 @@ export default function Sidebar({
 
         <div className="sidebar-footer mt-auto pt-4">
           <div className="settings-row d-flex align-items-center justify-content-between mb-3">
-            <button type="button" className="btn btn-link p-0" onClick={onOpenSettings}>
+            <button type="button" className="btn btn-link p-0" onClick={onOpenSettings} aria-label="Settings">
               <FiSettings className="me-2" /> Settings
             </button>
 
@@ -112,7 +116,7 @@ export default function Sidebar({
               <FiUser />
             </div>
             <div>
-              <div className="profile-name">suraj kumar</div>
+              <div className="profile-name">Suraj kumar</div>
               <div className="profile-role">Product designer</div>
             </div>
           </div>

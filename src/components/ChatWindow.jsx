@@ -46,11 +46,11 @@ export default function ChatWindow({
           <section className="welcome-screen h-100 d-flex flex-column justify-content-center align-items-center text-center px-4">
 <div className="welcome-badge">Welcome to JAY-bot</div>
               <h2 className="welcome-title">Ask anything, instantly.</h2>
-              <p className="welcome-copy mb-4">
+              <p className="welcome-copy mb-2">
                 Start a new conversation or choose one of the polished prompts below to see JAY-bot in action.
             </p>
 
-            <div className="suggestion-grid">
+            <div className="suggestion-grid d-none d-sm-grid">
               {promptSuggestions.map((item) => (
                 <button
                   key={item.title}
@@ -59,7 +59,7 @@ export default function ChatWindow({
                   onClick={() => onSuggestedPrompt(item.prompt)}
                 >
                   <div className="prompt-label">{item.title}</div>
-                  <p>{item.prompt}</p>
+                  <p className="d-none d-sm-block">{item.prompt}</p>
                 </button>
               ))}
             </div>
